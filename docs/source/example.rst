@@ -51,8 +51,8 @@ code4hep:
    c4henv
 
 Now ``cmsRun`` and the code4hep libraries and Python configuration are ready
-for use. (Activating the Spack environment ``code4hep_env`` alone does not set
-up this environment.)
+for use. ``c4henv`` works in bash and in tcsh. (Activating the Spack environment
+``code4hep_env`` alone does not set up this environment.)
 
 
 Developing code4hep
