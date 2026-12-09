@@ -59,25 +59,31 @@ Developing code4hep
 ~~~~~~~~~~~~~~~~~~~
 
 ``c4hinit`` creates a development area in which code4hep is built from your
-sources, while all other packages are reused from the installed release:
+sources, while all other packages are reused from the installed release. The
+area is built with ``c4hbuild``:
 
 .. code-block:: bash
 
-   c4hinit <area> [--source <path> | --ref <git-ref>]
+   c4hinit <area> [--fork <github-user>] [--branch <branch>]
    cd <area>
    c4henv
+   c4hbuild
+   c4htest
 
-Without ``--source``, the code4hep repository is cloned into
-``<area>/Code4hep`` (at ``--ref``, default ``main``). After editing the
-sources, rebuild incrementally and run the tests:
+The code4hep repository is cloned into ``<area>/Code4hep``; with ``--fork``,
+your fork becomes ``origin`` and the code4hep repository ``upstream``. After
+editing the sources, rebuild incrementally and run the tests again; both
+commands work from any directory after ``c4henv``:
 
 .. code-block:: bash
 
-   spack -e . install
-   ctest --test-dir build
+   c4hbuild
+   c4htest
 
-See the `c4h-dist README <https://github.com/code4hep/c4h-dist#readme>`_ for
-details on the images, the continuous integration, and the development areas.
+See the `c4h-common README <https://github.com/code4hep/c4h-common#readme>`_ for
+all options of these commands, and the
+`c4h-dist README <https://github.com/code4hep/c4h-dist#readme>`_ for details on
+the images and the continuous integration.
 
 
 General tips
