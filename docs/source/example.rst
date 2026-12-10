@@ -80,6 +80,14 @@ commands work from any directory after ``c4henv``:
    c4hbuild
    c4htest
 
+Before committing, apply the project's formatting and clang-tidy fixes to the
+files you changed (the continuous integration checks them):
+
+.. code-block:: bash
+
+   c4hformat
+   c4htidy
+
 See the `c4h-common README <https://github.com/code4hep/c4h-common#readme>`_ for
 all options of these commands, and the
 `c4h-dist README <https://github.com/code4hep/c4h-dist#readme>`_ for details on
