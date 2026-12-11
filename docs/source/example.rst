@@ -55,6 +55,29 @@ for use. ``c4henv`` works in bash and in tcsh. (Activating the Spack environment
 ``code4hep_env`` alone does not set up this environment.)
 
 
+Settings for development
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Once, tell the development commands your GitHub user name, so that they use your
+forks of the repositories (this is the setting also used for CMSSW):
+
+.. code-block:: bash
+
+   git config --global user.github <github-user>
+
+Optionally, let ``c4hinit`` install git pre-commit hooks that apply the project's
+formatting (``c4hformat``) and clang-tidy fixes (``c4htidy``) to your changes
+before each commit. If they change files, the commit is stopped, so that you can
+review and stage the changes and commit again:
+
+.. code-block:: bash
+
+   git config --global c4h.formatHook true
+   git config --global c4h.tidyHook true
+
+These settings are read by ``c4hinit`` when it creates a development area.
+
+
 Developing code4hep
 ~~~~~~~~~~~~~~~~~~~
 
@@ -64,34 +87,41 @@ area is built with ``c4hbuild``:
 
 .. code-block:: bash
 
-   c4hinit <area> [--fork <github-user>] [--branch <branch>]
+   c4hinit <area> [--branch <branch>]
    cd <area>
    c4henv
    c4hbuild
    c4htest
 
-The code4hep repository is cloned into ``<area>/Code4hep``; with ``--fork``,
-your fork becomes ``origin`` and the code4hep repository ``upstream``. After
-editing the sources, rebuild incrementally and run the tests again; both
-commands work from any directory after ``c4henv``:
+The code4hep repository is cloned into ``<area>/Code4hep``: your fork (if you
+have one) as ``origin``, and the code4hep repository as ``upstream``. Use
+``--upstream-only`` to clone only the code4hep repository, and
+``--pkg code4hep --pkg stitched`` to develop Stitched as well. After editing the
+sources, rebuild incrementally and run the tests again; both commands work from
+any directory after ``c4henv``:
 
 .. code-block:: bash
 
    c4hbuild
-   c4htest
+   c4htest                  # or e.g. c4htest -s Code4hep/IO for one subpackage
 
 Before committing, apply the project's formatting and clang-tidy fixes to the
-files you changed (the continuous integration checks them):
+files you changed (the continuous integration checks them; the pre-commit hooks
+above do this automatically):
 
 .. code-block:: bash
 
    c4hformat
    c4htidy
 
-See the `c4h-common README <https://github.com/code4hep/c4h-common#readme>`_ for
-all options of these commands, and the
-`c4h-dist README <https://github.com/code4hep/c4h-dist#readme>`_ for details on
-the images and the continuous integration.
+To debug, rebuild with debug symbols: ``c4hbuild --debug`` for the developed
+packages, ``c4hbuild --debug-pkg <package>`` for others (e.g. ``root``; this
+also rebuilds everything depending on it).
+
+All commands list their options with ``--help``. See the
+`c4h-common README <https://github.com/code4hep/c4h-common#readme>`_ for details,
+and the `c4h-dist README <https://github.com/code4hep/c4h-dist#readme>`_ for
+details on the images and the continuous integration.
 
 
 General tips
